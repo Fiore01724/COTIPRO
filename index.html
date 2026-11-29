@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CotiPro | Cotiza • Gestiona • Crece</title>
+  <style>
+    :root {
+      --azul-oscuro: #0b2545;
+      --azul-medio: #134074;
+      --azul-primario: #0066cc;
+      --azul-claro: #e8f1fb;
+      --fondo: #f4f6f9;
+      --blanco: #ffffff;
+      --texto: #1e293b;
+      --texto-suave: #64748b;
+      --borde: #cbd5e1;
+      --exito: #15803d;
+      --exito-bg: #dcfce7;
+      --wsp: #16a34a;
+      --peligro: #b91c1c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--fondo);
+      color: var(--texto);
+      line-height: 1.45;
+    }
+
+    /* Cabecera institucional */
+    header {
+      background-color: var(--azul-oscuro);
+      color: var(--blanco);
+      padding: 14px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      border-bottom: 4px solid var(--azul-primario);
+    }
+
+    .marca {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-box {
+      width: 42px;
+      height: 42px;
+      background-color: var(--azul-primario);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.5px;
+    }
+
+    .marca-texto h1 {
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .marca-texto h1 span {
+      color: #60a5fa;
+    }
+
+    .marca-texto p {
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    /* Selector global de Periodo (Mes y Año) */
+    .periodo-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background-color: rgba(255, 255, 255, 0.1);
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .periodo-bar span {
+      font-size: 12px;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    .periodo-bar select {
+      padding: 5px 10px;
+      border-radius: 5px;
+      border: 1px solid #475569;
+      background-color: #0f2f57;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      width: auto;
+    }
+
+    /* Pestañas */
+    nav {
+      background-color: var(--blanco);
+      border-bottom: 1px solid var(--borde);
+      padding: 0 28px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      padding: 13px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--texto-suave);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+    }
+
+    .tab-btn.activo {
+      color: var(--azul-primario);
+      border-bottom-color: var(--azul-primario);
+    }
+
+    main {
+      max-width: 1180px;
+      margin: 22px auto;
+      padding: 0 20px;
+    }
+
+    .seccion {
+      display: none;
+    }
+
+    .seccion.activa {
+      display: block;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 920px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tarjeta {
+      background-color: var(--blanco);
+      border: 1px solid var(--borde);
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .tarjeta h2 {
+      font-size: 15.5px;
+      color: var(--azul-oscuro);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .fila-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--texto-suave);
+      margin-bottom: 4px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--borde);
+      border-radius: 6px;
+      font-size: 13.5px;
+      color: var(--texto);
+      background-color: var(--blanco);
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--azul-primario);
+    }
+
+    input[readonly] {
+      background-color: #f1f5f9;
+      color: var(--azul-oscuro);
+      font-weight: 600;
+    }
+
+    /* Botones */
+    .btn {
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-primario {
+      background-color: var(--azul-primario);
+      color: var(--blanco);
+    }
+
+    .btn-primario:hover {
+      background-color: #0052a3;
+    }
+
+    .btn-secundario {
+      background-color: var(--azul-claro);
+      color: var(--azul-oscuro);
+      border-color: #bfdbfe;
+    }
+
+    .btn-wsp {
+      background-color: var(--wsp);
+      color: var(--blanco);
+    }
+
+    .btn-wsp:hover {
+      background-color: #15803d;
+    }
+
+    .btn-peligro {
+      background-color: #fee2e2;
+      color: var(--peligro);
+    }
+
+    .btn-sm {
+      padding: 5px 9px;
+      font-size: 12px;
+    }
+
+    /* Tablas */
+    .tabla-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+
+    th {
+      background-color: #f1f5f9;
+      color: var(--azul-oscuro);
+      text-align: left;
+      padding: 9px 10px;
+      font-weight: 600;
+      border-bottom: 1px solid var(--borde);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 9px 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .num {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* Totales */
+    .resumen-box {
+      background-color: #f8fafc;
+      border: 1px solid var(--borde);
+      border-radius: 6px;
+      padding: 14px;
+      margin-top: 14px;
+    }
+
+    .resumen-linea {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      margin-bottom: 5px;
+    }
+
+    .resumen-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--azul-oscuro);
+      border-top: 1px solid var(--borde);
+      padding-top: 8px;
+      margin-top: 6px;
+    }
+
+    .acciones-pie {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-end;
+      margin-top: 16px;
+    }
+
+    /* Vista previa Proforma PDF */
+    .vista-proforma {
+      border: 1px solid var(--borde);
+      padding: 22px;
+      border-radius: 6px;
+      background-color: var(--blanco);
+    }
+
+    .proforma-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid var(--azul-oscuro);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .proforma-marca {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .proforma-logo {
+      width: 36px;
+      height: 36px;
+      background-color: var(--azul-oscuro);
+      color: #fff;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .badge-nro {
+      background-color: var(--azul-claro);
+      color: var(--azul-oscuro);
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 13px;
+      display: inline-block;
+    }
+
+    /* KPIs del Registro de Ventas */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-card {
+      background-color: var(--blanco);
+      border: 1px solid var(--borde);
+      border-left: 4px solid var(--azul-primario);
+      border-radius: 6px;
+      padding: 14px 16px;
+    }
+
+    .kpi-card.verde {
+      border-left-color: var(--exito);
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      color: var(--texto-suave);
+      font-weight: 600;
+    }
+
+    .kpi-val {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--azul-oscuro);
+      margin-top: 4px;
+    }
+
+    .estado-pill {
+      padding: 3px 8px;
+      border-radius: 12px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+    }
+
+    .estado-vendido {
+      background-color: var(--exito-bg);
+      color: var(--exito);
+    }
+
+    .estado-pendiente {
+      background-color: #fef3c7;
+      color: #92400e;
+    }
+
+    .vacio {
+      text-align: center;
+      color: var(--texto-suave);
+      padding: 20px;
+      font-size: 13px;
+    }
+
+    /* Impresión / Descarga PDF limpia solo de la cotización */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #areaProforma, #areaProforma * {
+        visibility: visible;
+      }
+      #areaProforma {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        border: none;
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="marca">
+      <div class="logo-box">CP</div>
+      <div class="marca-texto">
+        <h1>Coti<span>Pro</span></h1>
+        <p>Cotiza • Gestiona • Crece</p>
+      </div>
+    </div>
+
+    <div class="periodo-bar">
+      <span>PERIODO:</span>
+      <select id="filtroMes" onchange="aplicarFiltroPeriodo()">
+        <option value="todos">Todos los meses</option>
+        <option value="01">Enero</option>
+        <option value="02">Febrero</option>
+        <option value="03">Marzo</option>
+        <option value="04">Abril</option>
+        <option value="05">Mayo</option>
+        <option value="06">Junio</option>
+        <option value="07">Julio</option>
+        <option value="08">Agosto</option>
+        <option value="09">Septiembre</option>
+        <option value="10">Octubre</option>
+        <option value="11">Noviembre</option>
+        <option value="12">Diciembre</option>
+      </select>
+      <select id="filtroAnio" onchange="aplicarFiltroPeriodo()">
+        <option value="todos">Todos los años</option>
+        <option value="2025">2025</option>
+        <option value="2026" selected>2026</option>
+        <option value="2027">2027</option>
+      </select>
+    </div>
+  </header>
+
+  <nav>
+    <button class="tab-btn activo" onclick="cambiarTab('cotizar', this)">1. Nueva Cotización</button>
+    <button class="tab-btn" onclick="cambiarTab('catalogo', this)">2. Catálogo (Costos + IGV)</button>
+    <button class="tab-btn" onclick="cambiarTab('historial', this)">3. Historial y Registro de Ventas</button>
+  </nav>
+
+  <main>
+    <!-- SECCIÓN 1: NUEVA COTIZACIÓN -->
+    <section id="tab-cotizar" class="seccion activa">
+      <div class="grid-2">
+        <div>
+          <div class="tarjeta">
+            <h2>Datos del Cliente y Comprobante</h2>
+            <div class="fila-form">
+              <div>
+                <label>Cliente / Razón Social</label>
+                <input type="text" id="clienteNombre" placeholder="Ej. Inversiones Santa Rosa S.A.C." oninput="actualizarVistaPrevia()" />
+              </div>
+              <div>
+                <label>RUC o DNI</label>
+                <input type="text" id="clienteDoc" placeholder="Ej. 20604589123" oninput="actualizarVistaPrevia()" />
+              </div>
+              <div>
+                <label>WhatsApp Cliente (opcional)</label>
+                <input type="text" id="clienteWsp" placeholder="Ej. 956123456" />
+              </div>
+            </div>
+            <div class="fila-form">
+              <div>
+                <label>Fecha de emisión</label>
+                <input type="date" id="fechaEmision" onchange="actualizarVistaPrevia()" />
+              </div>
+              <div>
+                <label>Validez de oferta</label>
+                <select id="validezDias" onchange="actualizarVistaPrevia()">
+                  <option value="7 días">7 días calendario</option>
+                  <option value="15 días">15 días calendario</option>
+                  <option value="30 días">30 días calendario</option>
+                </select>
+              </div>
+              <div>
+                <label>Operación Tributaria</label>
+                <select id="aplicaIgv" onchange="renderDetalle()">
+                  <option value="si">Gravada (+ IGV 18%)</option>
+                  <option value="no">Exonerada / Sin IGV</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="tarjeta">
+            <h2>Agregar Ítems desde Catálogo o Manual</h2>
+            <div class="fila-form">
+              <div>
+                <label>Jalar producto del catálogo (Base + IGV)</label>
+                <select id="selectCatalogo" onchange="cargarDesdeCatalogo()">
+                  <option value="">-- Seleccionar producto guardado --</option>
+                </select>
+              </div>
+            </div>
+            <div class="fila-form">
+              <div style="grid-column: span 2;">
+                <label>Descripción del producto o servicio</label>
+                <input type="text" id="itemDesc" placeholder="Ej. Millar de papel bond A4 75g" />
+              </div>
+              <div>
+                <label>Cantidad</label>
+                <input type="number" id="itemCant" value="1" min="1" />
+              </div>
+              <div>
+                <label>Valor Unit. sin IGV (S/)</label>
+                <input type="number" id="itemPrecio" step="0.01" min="0" placeholder="0.00" />
+              </div>
+            </div>
+            <button class="btn btn-primario" onclick="agregarItem()">+ Añadir ítem</button>
+
+            <div class="tabla-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Descripción</th>
+                    <th class="num">Cant.</th>
+                    <th class="num">V. Unit.</th>
+                    <th class="num">IGV (18%)</th>
+                    <th class="num">Total Ítem</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="tablaDetalle"></tbody>
+              </table>
+            </div>
+
+            <div class="resumen-box">
+              <div class="resumen-linea">
+                <span>Op. Gravada / Subtotal (Base):</span>
+                <strong id="txtSubtotal">S/ 0.00</strong>
+              </div>
+              <div class="resumen-linea" id="filaIgv">
+                <span>IGV (18%):</span>
+                <strong id="txtIgv">S/ 0.00</strong>
+              </div>
+              <div class="resumen-total">
+                <span>IMPORTE TOTAL:</span>
+                <span id="txtTotal">S/ 0.00</span>
+              </div>
+            </div>
+
+            <div class="acciones-pie">
+              <button class="btn btn-peligro" onclick="limpiarBorrador()">Limpiar</button>
+              <button class="btn btn-secundario" onclick="descargarPDF()">Descargar PDF</button>
+              <button class="btn btn-wsp" onclick="enviarWhatsApp()">Enviar por WhatsApp</button>
+              <button class="btn btn-primario" onclick="guardarCotizacion()">Guardar en Registro</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- VISTA PREVIA DEL DOCUMENTO PDF -->
+        <div>
+          <div class="tarjeta">
+            <h2>Vista Previa Cotización (Formato PDF)</h2>
+            <div class="vista-proforma" id="areaProforma">
+              <div class="proforma-header">
+                <div class="proforma-marca">
+                  <div class="proforma-logo">CP</div>
+                  <div>
+                    <div style="font-size: 19px; font-weight: 700; color: var(--azul-oscuro);">
+                      Coti<span style="color: var(--azul-primario);">Pro</span>
+                    </div>
+                    <div style="font-size: 11px; color: var(--texto-suave);">Cotiza • Gestiona • Crece</div>
+                  </div>
+                </div>
+                <div style="text-align: right;">
+                  <span class="badge-nro" id="prevNumero">COT-0001</span>
+                  <div style="font-size: 12px; margin-top: 4px; color: var(--texto-suave);" id="prevFecha">--/--/----</div>
+                </div>
+              </div>
+
+              <div style="font-size: 12.5px; margin-bottom: 12px; background: #f8fafc; padding: 10px; border-radius: 5px; border: 1px solid #e2e8f0;">
+                <div><strong>Señor(es):</strong> <span id="prevCliente">Por definir</span></div>
+                <div><strong>RUC / DNI:</strong> <span id="prevDoc">-</span></div>
+                <div><strong>Validez de oferta:</strong> <span id="prevValidez">7 días</span></div>
+              </div>
+
+              <table>
+                <thead>
+                  <tr>
+                    <th>Descripción</th>
+                    <th class="num">Cant.</th>
+                    <th class="num">V. Unit.</th>
+                    <th class="num">Total</th>
+                  </tr>
+                </thead>
+                <tbody id="prevTabla"></tbody>
+              </table>
+
+              <div style="text-align: right; margin-top: 14px; font-size: 13.5px; border-top: 1px solid #cbd5e1; padding-top: 10px;">
+                <div>Subtotal (Base): <strong id="prevSub">S/ 0.00</strong></div>
+                <div id="prevIgvBox">IGV (18%): <strong id="prevIgv">S/ 0.00</strong></div>
+                <div style="font-size: 16px; color: var(--azul-oscuro); margin-top: 5px;">
+                  TOTAL A PAGAR: <strong id="prevTotal">S/ 0.00</strong>
+                </div>
+              </div>
+
+              <div style="margin-top: 18px; font-size: 11px; color: var(--texto-suave); text-align: center; border-top: 1px dashed #cbd5e1; padding-top: 8px;">
+                Documento emitido mediante la plataforma CotiPro — Cotiza • Gestiona • Crece
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: CATÁLOGO CON COSTO BASE + IGV -->
+    <section id="tab-catalogo" class="seccion">
+      <div class="tarjeta">
+        <h2>Catálogo de Productos y Servicios (Cálculo Automático de IGV 18%)</h2>
+        <div class="fila-form">
+          <div>
+            <label>Código</label>
+            <input type="text" id="catCodigo" placeholder="Ej. PRD-04" />
+          </div>
+          <div style="grid-column: span 2;">
+            <label>Descripción del producto o servicio</label>
+            <input type="text" id="catNombre" placeholder="Ej. Caja de tóner láser negro" />
+          </div>
+          <div>
+            <label>Costo / Valor Base sin IGV (S/)</label>
+            <input type="number" id="catBase" step="0.01" min="0" placeholder="0.00" oninput="calcularPreviewCatalogo()" />
+          </div>
+          <div>
+            <label>IGV (18%)</label>
+            <input type="text" id="catIgv" readonly value="S/ 0.00" />
+          </div>
+          <div>
+            <label>Precio Total con IGV (S/)</label>
+            <input type="text" id="catTotal" readonly value="S/ 0.00" />
+          </div>
+        </div>
+        <button class="btn btn-primario" onclick="agregarProductoCatalogo()">Guardar producto en catálogo</button>
+
+        <div class="tabla-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Descripción</th>
+                <th class="num">Valor Base</th>
+                <th class="num">IGV (18%)</th>
+                <th class="num">Precio con IGV</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tablaCatalogo"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: HISTORIAL Y REGISTRO DE VENTAS POR PERIODO -->
+    <section id="tab-historial" class="seccion">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">COTIZACIONES DEL PERIODO</div>
+          <div class="kpi-val" id="kpiCantidad">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">BASE IMPONIBLE ACUMULADA</div>
+          <div class="kpi-val" id="kpiBase">S/ 0.00</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">IGV ACUMULADO (18%)</div>
+          <div class="kpi-val" id="kpiIgv">S/ 0.00</div>
+        </div>
+        <div class="kpi-card verde">
+          <div class="kpi-label">TOTAL VENTAS / COTIZADO</div>
+          <div class="kpi-val" id="kpiTotal">S/ 0.00</div>
+        </div>
+      </div>
+
+      <div class="tarjeta">
+        <h2>
+          <span>Registro de Ventas y Cotizaciones Emitidas</span>
+          <span style="font-size: 12px; font-weight: 500; color: var(--texto-suave);" id="etiquetaPeriodoTabla">Periodo: 2026</span>
+        </h2>
+        <div class="tabla-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>N° Doc.</th>
+                <th>Fecha</th>
+                <th>Cliente / Razón Social</th>
+                <th>RUC / DNI</th>
+                <th class="num">Base Imp.</th>
+                <th class="num">IGV (18%)</th>
+                <th class="num">Importe Total</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tablaHistorial"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Catálogo inicial con Valor Base (sin IGV)
+    let catalogo = JSON.parse(localStorage.getItem("cotipro_catalogo_v2")) || [
+      { codigo: "PRD-01", nombre: "Paquete de papel bond A4 75g (500 und.)", base: 15.00 },
+      { codigo: "PRD-02", nombre: "Caja de archivadores lomo ancho oficio", base: 38.00 },
+      { codigo: "PRD-03", nombre: "Servicio de mantenimiento técnico preventivo", base: 100.00 }
+    ];
+
+    let historial = JSON.parse(localStorage.getItem("cotipro_historial_v2")) || [];
+    let itemsActuales = JSON.parse(localStorage.getItem("cotipro_borrador_v2")) || [];
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const hoy = new Date();
+      const yyyy = hoy.getFullYear();
+      const mm = String(hoy.getMonth() + 1).padStart(2, "0");
+      const dd = String(hoy.getDate()).padStart(2, "0");
+
+      document.getElementById("fechaEmision").value = `${yyyy}-${mm}-${dd}`;
+      document.getElementById("filtroAnio").value = String(yyyy);
+      document.getElementById("filtroMes").value = mm;
+
+      actualizarNumeroCorrelativo();
+      renderCatalogo();
+      renderDetalle();
+      actualizarVistaPrevia();
+      aplicarFiltroPeriodo();
+    });
+
+    function cambiarTab(nombre, boton) {
+      document.querySelectorAll(".seccion").forEach(sec => sec.classList.remove("activa"));
+      document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("activo"));
+      document.getElementById("tab-" + nombre).classList.add("activa");
+      boton.classList.add("activo");
+      if (nombre === "historial") aplicarFiltroPeriodo();
+    }
+
+    function actualizarNumeroCorrelativo() {
+      const siguiente = String(historial.length + 1).padStart(4, "0");
+      document.getElementById("prevNumero").textContent = "COT-" + siguiente;
+    }
+
+    // --- CATÁLOGO CON COSTO BASE + IGV ---
+    function calcularPreviewCatalogo() {
+      const base = parseFloat(document.getElementById("catBase").value) || 0;
+      const igv = base * 0.18;
+      const total = base + igv;
+      document.getElementById("catIgv").value = "S/ " + igv.toFixed(2);
+      document.getElementById("catTotal").value = "S/ " + total.toFixed(2);
+    }
+
+    function renderCatalogo() {
+      const tbody = document.getElementById("tablaCatalogo");
+      const select = document.getElementById("selectCatalogo");
+      tbody.innerHTML = "";
+      select.innerHTML = '<option value="">-- Seleccionar producto guardado --</option>';
+
+      if (catalogo.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" class="vacio">No hay productos registrados en el catálogo.</td></tr>';
+        return;
+      }
+
+      catalogo.forEach((prod, index) => {
+        const base = Number(prod.base);
+        const igv = base * 0.18;
+        const total = base + igv;
+
+        tbody.innerHTML += `
+          <tr>
+            <td>${prod.codigo}</td>
+            <td>${prod.nombre}</td>
+            <td class="num">S/ ${base.toFixed(2)}</td>
+            <td class="num">S/ ${igv.toFixed(2)}</td>
+            <td class="num"><strong>S/ ${total.toFixed(2)}</strong></td>
+            <td>
+              <button class="btn btn-secundario btn-sm" onclick="usarDirectoEnCotizacion(${index})">Cotizar</button>
+              <button class="btn btn-peligro btn-sm" onclick="eliminarCatalogo(${index})">Borrar</button>
+            </td>
+          </tr>
+        `;
+        select.innerHTML += `<option value="${index}">${prod.nombre} | Base: S/ ${base.toFixed(2)} (Inc. IGV: S/ ${total.toFixed(2)})</option>`;
+      });
+
+      localStorage.setItem("cotipro_catalogo_v2", JSON.stringify(catalogo));
+    }
+
+    function agregarProductoCatalogo() {
+      const codigo = document.getElementById("catCodigo").value.trim();
+      const nombre = document.getElementById("catNombre").value.trim();
+      const base = parseFloat(document.getElementById("catBase").value);
+
+      if (!nombre || isNaN(base) || base < 0) {
+        alert("Ingresa una descripción y un valor base válido.");
+        return;
+      }
+
+      catalogo.push({
+        codigo: codigo || `PRD-${String(catalogo.length + 1).padStart(2, "0")}`,
+        nombre,
+        base
+      });
+
+      document.getElementById("catCodigo").value = "";
+      document.getElementById("catNombre").value = "";
+      document.getElementById("catBase").value = "";
+      calcularPreviewCatalogo();
+      renderCatalogo();
+    }
+
+    function eliminarCatalogo(index) {
+      if (confirm("¿Eliminar este producto del catálogo?")) {
+        catalogo.splice(index, 1);
+        renderCatalogo();
+      }
+    }
+
+    function cargarDesdeCatalogo() {
+      const idx = document.getElementById("selectCatalogo").value;
+      if (idx === "") return;
+      const prod = catalogo[idx];
+      document.getElementById("itemDesc").value = prod.nombre;
+      document.getElementById("itemPrecio").value = Number(prod.base).toFixed(2);
+      document.getElementById("itemCant").focus();
+    }
+
+    function usarDirectoEnCotizacion(index) {
+      const prod = catalogo[index];
+      itemsActuales.push({ desc: prod.nombre, cant: 1, precio: Number(prod.base) });
+      localStorage.setItem("cotipro_borrador_v2", JSON.stringify(itemsActuales));
+      renderDetalle();
+      cambiarTab("cotizar", document.querySelectorAll(".tab-btn")[0]);
+    }
+
+    // --- DETALLE DE COTIZACIÓN ---
+    function agregarItem() {
+      const desc = document.getElementById("itemDesc").value.trim();
+      const cant = parseInt(document.getElementById("itemCant").value);
+      const precio = parseFloat(document.getElementById("itemPrecio").value);
+
+      if (!desc || isNaN(cant) || cant <= 0 || isNaN(precio) || precio < 0) {
+        alert("Completa correctamente la descripción, cantidad y valor unitario.");
+        return;
+      }
+
+      itemsActuales.push({ desc, cant, precio });
+      localStorage.setItem("cotipro_borrador_v2", JSON.stringify(itemsActuales));
+
+      document.getElementById("selectCatalogo").value = "";
+      document.getElementById("itemDesc").value = "";
+      document.getElementById("itemCant").value = "1";
+      document.getElementById("itemPrecio").value = "";
+
+      renderDetalle();
+    }
+
+    function eliminarItem(index) {
+      itemsActuales.splice(index, 1);
+      localStorage.setItem("cotipro_borrador_v2", JSON.stringify(itemsActuales));
+      renderDetalle();
+    }
+
+    function renderDetalle() {
+      const tbody = document.getElementById("tablaDetalle");
+      const prevTabla = document.getElementById("prevTabla");
+      tbody.innerHTML = "";
+      prevTabla.innerHTML = "";
+
+      const conIgv = document.getElementById("aplicaIgv").value === "si";
+      let subtotal = 0;
+
+      if (itemsActuales.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" class="vacio">Aún no has agregado productos a la cotización.</td></tr>';
+        prevTabla.innerHTML = '<tr><td colspan="4" class="vacio">Sin ítems agregados</td></tr>';
+      } else {
+        itemsActuales.forEach((item, index) => {
+          const baseItem = item.cant * item.precio;
+          const igvItem = conIgv ? baseItem * 0.18 : 0;
+          const totalItem = baseItem + igvItem;
+          subtotal += baseItem;
+
+          tbody.innerHTML += `
+            <tr>
+              <td>${item.desc}</td>
+              <td class="num">${item.cant}</td>
+              <td class="num">S/ ${item.precio.toFixed(2)}</td>
+              <td class="num">S/ ${igvItem.toFixed(2)}</td>
+              <td class="num"><strong>S/ ${totalItem.toFixed(2)}</strong></td>
+              <td><button class="btn btn-peligro btn-sm" onclick="eliminarItem(${index})">Quitar</button></td>
+            </tr>
+          `;
+
+          prevTabla.innerHTML += `
+            <tr>
+              <td>${item.desc}</td>
+              <td class="num">${item.cant}</td>
+              <td class="num">S/ ${item.precio.toFixed(2)}</td>
+              <td class="num">S/ ${totalItem.toFixed(2)}</td>
+            </tr>
+          `;
+        });
+      }
+
+      const igvTotal = conIgv ? subtotal * 0.18 : 0;
+      const totalGeneral = subtotal + igvTotal;
+
+      document.getElementById("filaIgv").style.display = conIgv ? "flex" : "none";
+      document.getElementById("prevIgvBox").style.display = conIgv ? "block" : "none";
+
+      document.getElementById("txtSubtotal").textContent = "S/ " + subtotal.toFixed(2);
+      document.getElementById("txtIgv").textContent = "S/ " + igvTotal.toFixed(2);
+      document.getElementById("txtTotal").textContent = "S/ " + totalGeneral.toFixed(2);
+
+      document.getElementById("prevSub").textContent = "S/ " + subtotal.toFixed(2);
+      document.getElementById("prevIgv").textContent = "S/ " + igvTotal.toFixed(2);
+      document.getElementById("prevTotal").textContent = "S/ " + totalGeneral.toFixed(2);
+    }
+
+    function actualizarVistaPrevia() {
+      const cliente = document.getElementById("clienteNombre").value.trim();
+      const doc = document.getElementById("clienteDoc").value.trim();
+      const fecha = document.getElementById("fechaEmision").value;
+      const validez = document.getElementById("validezDias").value;
+
+      document.getElementById("prevCliente").textContent = cliente || "Por definir";
+      document.getElementById("prevDoc").textContent = doc || "-";
+      document.getElementById("prevFecha").textContent = fecha || "--/--/----";
+      document.getElementById("prevValidez").textContent = validez;
+    }
+
+    function limpiarBorrador() {
+      if (confirm("¿Seguro que deseas limpiar todos los campos de esta cotización?")) {
+        itemsActuales = [];
+        localStorage.removeItem("cotipro_borrador_v2");
+        document.getElementById("clienteNombre").value = "";
+        document.getElementById("clienteDoc").value = "";
+        document.getElementById("clienteWsp").value = "";
+        renderDetalle();
+        actualizarVistaPrevia();
+      }
+    }
+
+    // --- DESCARGAR PDF CON MARCA COTIPRO ---
+    function descargarPDF() {
+      const numero = document.getElementById("prevNumero").textContent;
+      const tituloOriginal = document.title;
+      document.title = `CotiPro_${numero}`;
+      window.print();
+      document.title = tituloOriginal;
+    }
+
+    // --- ENVÍO DIRECTO POR WHATSAPP ---
+    function enviarWhatsApp() {
+      if (itemsActuales.length === 0) {
+        alert("Agrega al menos un producto antes de enviar por WhatsApp.");
+        return;
+      }
+
+      const numero = document.getElementById("prevNumero").textContent;
+      const cliente = document.getElementById("clienteNombre").value.trim() || "Estimado cliente";
+      const fecha = document.getElementById("fechaEmision").value;
+      const validez = document.getElementById("validezDias").value;
+      const conIgv = document.getElementById("aplicaIgv").value === "si";
+
+      let detalleTexto = "";
+      let subtotal = 0;
+
+      itemsActuales.forEach((it, i) => {
+        const sub = it.cant * it.precio;
+        subtotal += sub;
+        const totItem = conIgv ? sub * 1.18 : sub;
+        detalleTexto += `${i + 1}. ${it.desc} (x${it.cant}) - S/ ${totItem.toFixed(2)}\n`;
+      });
+
+      const igv = conIgv ? subtotal * 0.18 : 0;
+      const total = subtotal + igv;
+
+      let mensaje = `*COTIPRO | Cotiza • Gestiona • Crece*\n`;
+      mensaje += `*Cotización:* ${numero}\n`;
+      mensaje += `*Cliente:* ${cliente}\n`;
+      mensaje += `*Fecha:* ${fecha} (Validez: ${validez})\n\n`;
+      mensaje += `*Detalle:*\n${detalleTexto}\n`;
+      mensaje += `*Base Imponible:* S/ ${subtotal.toFixed(2)}\n`;
+      if (conIgv) mensaje += `*IGV (18%):* S/ ${igv.toFixed(2)}\n`;
+      mensaje += `*TOTAL A PAGAR: S/ ${total.toFixed(2)}*`;
+
+      let tel = document.getElementById("clienteWsp").value.replace(/\D/g, "");
+      if (tel.length === 9) tel = "51" + tel; // Código Perú automático si son 9 dígitos
+
+      const url = tel
+        ? `https://wa.me/${tel}?text=${encodeURIComponent(mensaje)}`
+        : `https://wa.me/?text=${encodeURIComponent(mensaje)}`;
+
+      window.open(url, "_blank");
+    }
+
+    // --- GUARDAR Y REGISTRO DE VENTAS POR MES Y AÑO ---
+    function guardarCotizacion() {
+      const cliente = document.getElementById("clienteNombre").value.trim();
+      const doc = document.getElementById("clienteDoc").value.trim();
+      const wsp = document.getElementById("clienteWsp").value.trim();
+      const fecha = document.getElementById("fechaEmision").value;
+      const validez = document.getElementById("validezDias").value;
+      const conIgv = document.getElementById("aplicaIgv").value === "si";
+
+      if (!cliente) {
+        alert("Ingresa el nombre o razón social del cliente.");
+        return;
+      }
+      if (itemsActuales.length === 0) {
+        alert("Agrega al menos un ítem a la cotización.");
+        return;
+      }
+
+      const base = itemsActuales.reduce((acc, it) => acc + it.cant * it.precio, 0);
+      const igv = conIgv ? base * 0.18 : 0;
+      const total = base + igv;
+      const numero = document.getElementById("prevNumero").textContent;
+
+      historial.unshift({
+        id: Date.now(),
+        numero,
+        fecha,
+        cliente,
+        doc: doc || "-",
+        wsp,
+        validez,
+        conIgv,
+        items: [...itemsActuales],
+        base,
+        igv,
+        total,
+        estado: "Vendido"
+      });
+
+      localStorage.setItem("cotipro_historial_v2", JSON.stringify(historial));
+      itemsActuales = [];
+      localStorage.removeItem("cotipro_borrador_v2");
+
+      document.getElementById("clienteNombre").value = "";
+      document.getElementById("clienteDoc").value = "";
+      document.getElementById("clienteWsp").value = "";
+
+      actualizarNumeroCorrelativo();
+      renderDetalle();
+      actualizarVistaPrevia();
+      aplicarFiltroPeriodo();
+      alert(`Cotización ${numero} guardada en el Registro de Ventas.`);
+    }
+
+    function aplicarFiltroPeriodo() {
+      const mes = document.getElementById("filtroMes").value;
+      const anio = document.getElementById("filtroAnio").value;
+
+      const filtrados = historial.filter(reg => {
+        if (!reg.fecha) return true;
+        const [regAnio, regMes] = reg.fecha.split("-");
+        const okAnio = anio === "todos" || regAnio === anio;
+        const okMes = mes === "todos" || regMes === mes;
+        return okAnio && okMes;
+      });
+
+      // Actualizar KPIs del periodo
+      const sumBase = filtrados.reduce((acc, r) => acc + Number(r.base), 0);
+      const sumIgv = filtrados.reduce((acc, r) => acc + Number(r.igv), 0);
+      const sumTotal = filtrados.reduce((acc, r) => acc + Number(r.total), 0);
+
+      document.getElementById("kpiCantidad").textContent = filtrados.length;
+      document.getElementById("kpiBase").textContent = "S/ " + sumBase.toFixed(2);
+      document.getElementById("kpiIgv").textContent = "S/ " + sumIgv.toFixed(2);
+      document.getElementById("kpiTotal").textContent = "S/ " + sumTotal.toFixed(2);
+
+      const nombreMes = document.getElementById("filtroMes").selectedOptions[0].text;
+      document.getElementById("etiquetaPeriodoTabla").textContent = `Periodo: ${nombreMes} — ${anio === "todos" ? "Todos los años" : anio}`;
+
+      const tbody = document.getElementById("tablaHistorial");
+      tbody.innerHTML = "";
+
+      if (filtrados.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="9" class="vacio">No hay registros de ventas o cotizaciones en este mes/año.</td></tr>';
+        return;
+      }
+
+      filtrados.forEach(reg => {
+        const claseEstado = reg.estado === "Vendido" ? "estado-vendido" : "estado-pendiente";
+        tbody.innerHTML += `
+          <tr>
+            <td><strong>${reg.numero}</strong></td>
+            <td>${reg.fecha}</td>
+            <td>${reg.cliente}</td>
+            <td>${reg.doc}</td>
+            <td class="num">S/ ${Number(reg.base).toFixed(2)}</td>
+            <td class="num">S/ ${Number(reg.igv).toFixed(2)}</td>
+            <td class="num"><strong>S/ ${Number(reg.total).toFixed(2)}</strong></td>
+            <td>
+              <button class="estado-pill ${claseEstado}" onclick="alternarEstado(${reg.id})" title="Clic para cambiar estado">
+                ${reg.estado}
+              </button>
+            </td>
+            <td style="white-space: nowrap;">
+              <button class="btn btn-secundario btn-sm" onclick="verCotizacion(${reg.id})">Ver / PDF</button>
+              <button class="btn btn-wsp btn-sm" onclick="reenviarWsp(${reg.id})">WSP</button>
+              <button class="btn btn-peligro btn-sm" onclick="eliminarRegistro(${reg.id})">X</button>
+            </td>
+          </tr>
+        `;
+      });
+    }
+
+    function alternarEstado(id) {
+      const reg = historial.find(r => r.id === id);
+      if (!reg) return;
+      reg.estado = reg.estado === "Vendido" ? "Pendiente" : "Vendido";
+      localStorage.setItem("cotipro_historial_v2", JSON.stringify(historial));
+      aplicarFiltroPeriodo();
+    }
+
+    function verCotizacion(id) {
+      const reg = historial.find(r => r.id === id);
+      if (!reg) return;
+
+      document.getElementById("clienteNombre").value = reg.cliente;
+      document.getElementById("clienteDoc").value = reg.doc === "-" ? "" : reg.doc;
+      document.getElementById("clienteWsp").value = reg.wsp || "";
+      document.getElementById("fechaEmision").value = reg.fecha;
+      document.getElementById("validezDias").value = reg.validez;
+      document.getElementById("aplicaIgv").value = reg.conIgv ? "si" : "no";
+      document.getElementById("prevNumero").textContent = reg.numero;
+
+      itemsActuales = [...reg.items];
+      renderDetalle();
+      actualizarVistaPrevia();
+      cambiarTab("cotizar", document.querySelectorAll(".tab-btn")[0]);
+    }
+
+    function reenviarWsp(id) {
+      verCotizacion(id);
+      enviarWhatsApp();
+    }
+
+    function eliminarRegistro(id) {
+      if (confirm("¿Eliminar este registro del historial de ventas?")) {
+        historial = historial.filter(r => r.id !== id);
+        localStorage.setItem("cotipro_historial_v2", JSON.stringify(historial));
+        actualizarNumeroCorrelativo();
+        aplicarFiltroPeriodo();
+      }
+    }
+  </script>
+</body>
+</html>
